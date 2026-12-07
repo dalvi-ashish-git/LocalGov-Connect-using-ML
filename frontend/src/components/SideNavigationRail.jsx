@@ -1,9 +1,9 @@
 import './TopAppBar.css';
 import './SideNavigationRail.css';
-import tabs from '../utils/navTabs.js';
 import { NavLink } from 'react-router-dom';
+import { govTabs, citizenTabs } from '../utils/navTabs.js';
 
-function SideNavigationRail({isDrawerOpen, onMenuClick}) {
+function SideNavigationRail({isDrawerOpen, onMenuClick, userType = 'gov'}) {
   return (
     <div className="side-nav-rail"> 
       <div className="nav-container">
@@ -19,7 +19,7 @@ function SideNavigationRail({isDrawerOpen, onMenuClick}) {
           <md-icon slot="selected">menu</md-icon>
           <md-icon>menu_open</md-icon>
         </md-icon-button>
-        {tabs.map(tab => (
+        {(userType === 'citizen' ? citizenTabs : govTabs).map(tab => (
           <NavLink
             key={tab.to}
             to={tab.to}
@@ -27,6 +27,7 @@ function SideNavigationRail({isDrawerOpen, onMenuClick}) {
           >
             <md-icon>{tab.icon}</md-icon>
             <span>{tab.label}</span>
+            <md-ripple class="unbounded"></md-ripple>
           </NavLink>
         ))}
       </div>
