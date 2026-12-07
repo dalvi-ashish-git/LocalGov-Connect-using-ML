@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { TopAppBar, ModalScrim, BottomAppBar, PageContentPane, SideNavigationRail, ModalNavigationDrawer } from '../components/components.js';
 
 function CitizenLayout() {
@@ -11,7 +11,7 @@ function CitizenLayout() {
   return (
     <>
       <TopAppBar isDrawerOpen={drawerOpen} onMenuClick={toggleNavigationDrawer} />
-      <SideNavigationRail isDrawerOpen={drawerOpen} onMenuClick={toggleNavigationDrawer} />
+      <SideNavigationRail isDrawerOpen={drawerOpen} onMenuClick={toggleNavigationDrawer} userType='citizen' />
       <ModalScrim isDrawerOpen={drawerOpen} onScrimClick={toggleNavigationDrawer} />
       <ModalNavigationDrawer isDrawerOpen={drawerOpen} />
       <PageContentPane>
