@@ -33,7 +33,7 @@ function Login({ userType }) {
       navigate('/citizen/home');
     }
     else if (userType === 'gov') {
-      navigate('/');
+      navigate('/gov/dashboard');
     }
   };
 

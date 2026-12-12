@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import "@material/web/button/filled-button.js";
 import "@material/web/button/outlined-button.js";
@@ -19,10 +18,10 @@ function LandingPage() {
             label="Search issues..."
             class="search-field"
           ></md-outlined-text-field>
-          <md-outlined-button onClick={() => navigate("/citizen/login")}>
+          <md-outlined-button onClick={() => navigate("/citizen/")}>
             Citizen Login
           </md-outlined-button>
-          <md-filled-button onClick={() => navigate("/gov/login")}>
+          <md-filled-button onClick={() => navigate("/gov/")}>
             Official Login
           </md-filled-button>
         </div>
