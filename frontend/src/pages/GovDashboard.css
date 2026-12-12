@@ -1,0 +1,120 @@
+.gov-dashboard-root{
+  padding: 20px;
+}
+.gov-dashboard-header h2{
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+.gov-stats-section{
+  background: var(--md-sys-color-surface-container-low);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+md-card.stat-card{
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  background: var(--md-sys-color-surface);
+}
+.stat-label{
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+}
+.stat-value{
+  font-size: 22px;
+  font-weight: 700;
+}
+.gov-main-grid{
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+}
+md-card.recent-card{
+  padding: 14px;
+  border-radius: 12px;
+  min-height: 200px;
+  background: var(--md-sys-color-surface-container-low);
+}
+md-card.sidebar-card{
+  padding: 12px;
+  border-radius: 12px;
+}
+/* Color separation for recent and quick filters */
+md-card.recent-card{
+  background: var(--md-sys-color-surface);
+  box-shadow: none;
+}
+md-card.sidebar-card{
+  background: var(--md-sys-color-surface-container-high);
+}
+
+/* Make the list items visually separated and rounded */
+/* recent list styles */
+.recent-card md-list{
+  display: block;
+  gap: 8px;
+}
+.recent-card md-list md-list-item{
+  border-radius: 10px;
+  margin-bottom: 8px;
+  --md-list-item-padding-inline: 12px;
+  --md-list-item-padding-block: 10px;
+  background: var(--md-sys-color-surface);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.02) inset;
+}
+.recent-card md-list md-list-item::part(ripple){
+  border-radius: 10px;
+}
+
+/* Chips and quick filters styling */
+/* Chips and quick filters styling */
+.sidebar-card md-chip-set.chip-set{ display:flex; gap:8px; flex-wrap:wrap; }
+.sidebar-card md-filter-chip,
+.sidebar-card md-assist-chip,
+.sidebar-card md-input-chip,
+.sidebar-card md-suggestion-chip{
+  border-radius: 12px;
+  --md-chip-container-color: var(--md-sys-color-surface);
+  --md-chip-ink-color: var(--md-sys-color-on-surface);
+  --md-chip-outline-color: rgba(0,0,0,0.06);
+}
+
+/* Elevation-like separation for the stats container */
+.gov-stats-section{ 
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.filters{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt{ margin-top: 12px; }
+.recent-by-cat{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cat-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-name{ width: 140px; color: var(--md-sys-color-on-surface-variant); }
+.cat-bar{ flex: 1; height: 10px; background: var(--md-sys-color-surface-container-low); border-radius: 6px; overflow: hidden; }
+.cat-fill{ height: 100%; background: var(--md-sys-color-primary); border-radius: 6px; }
+.cat-count{ width: 36px; text-align: right; font-weight:700 }
+
+@media (max-width: 900px){
+  .stats-grid{ grid-template-columns: repeat(2,1fr); }
+  .gov-main-grid{ grid-template-columns: 1fr; }
+}
