@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Citizen {
+  id                      String         @id @default(uuid())
+  email                   String         @unique
+  password                String?        // Null if signed up via Google OAuth
+  full_name               String         @default("Anonymous")
+  auth_provider           String         @default("email")
+  google_id               String?
+  profile_photo_url       String?
+  auth_provider_photo_url String?
+  phone                   String?
+  city                    String?
+  state                   String?
+  zip_code                String?
+  created_at              DateTime       @default(now())
+  updated_at              DateTime       @updatedAt
+
+  issues                  CivicIssue[]
+  comments                IssueComment[]
+  votes                   IssueVote[]
+
+  @@map("citizens")
+}
+
+model GovOfficial {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  full_name     String
+  designation   String         @default("Department Officer")
+  department    String         // e.g., "Roads & Public Works", "Electricity & Power"
+  phone         String?
+  created_at    DateTime       @default(now())
+  updated_at    DateTime       @updatedAt
+
+  assigned_issues CivicIssue[] @relation("AssignedOfficial")
+  resolved_issues CivicIssue[] @relation("ResolvedOfficial")
+  comments        IssueComment[]
+
+  @@map("gov_officials")
+}
+
+model CivicIssue {
+  id                     String         @id @default(uuid())
+  title                  String
+  description            String
+  category               String         // User-selected or ML-confirmed category
+  status                 String         @default("pending") // "pending" | "in-progress" | "resolved" | "rejected"
+  image_urls             String[]       @default([])
+  latitude               Float          @default(0.0)
+  longitude              Float          @default(0.0)
+  address                String         @default("")
+
+  // New Tri-Modal ML Model Fields
+  predicted_category     String?
+  category_confidence    Float?
+  assigned_department    String?
+  severity               String?        // "Low" | "Medium" | "High" | "Critical"
+  severity_score         Int?           // 1 to 4
+  severity_confidence    Float?
+  mode_used              String?        // "full_multimodal" | "text_only" | "image_only"
+  needs_manual_review    Boolean        @default(false)
+
+  // Citizen & Gov Workflow Fields
+  citizen_id             String?
+  citizen                Citizen?       @relation(fields: [citizen_id], references: [id], onDelete: SetNull)
+
+  gov_official_id        String?
+  official               GovOfficial?   @relation("AssignedOfficial", fields: [gov_official_id], references: [id], onDelete: SetNull)
+
+  resolved_by            String?
+  resolver               GovOfficial?   @relation("ResolvedOfficial", fields: [resolved_by], references: [id], onDelete: SetNull)
+
+  last_status_changed_by String?
+  last_status_changed_at DateTime?
+  resolution_images      String[]       @default([])
+  resolution_notes       String?
+
+  created_at             DateTime       @default(now())
+  updated_at             DateTime       @updatedAt
+
+  comments               IssueComment[]
+  votes                  IssueVote[]
+
+  @@map("civic_issues")
+}
+
+model IssueComment {
+  id              String       @id @default(uuid())
+  issue_id        String
+  issue           CivicIssue   @relation(fields: [issue_id], references: [id], onDelete: Cascade)
+
+  citizen_id      String?
+  citizen         Citizen?     @relation(fields: [citizen_id], references: [id], onDelete: SetNull)
+
+  gov_official_id String?
+  official        GovOfficial? @relation(fields: [gov_official_id], references: [id], onDelete: SetNull)
+
+  content         String
+  created_at      DateTime     @default(now())
+
+  @@map("issue_comments")
+}
+
+model IssueVote {
+  id         String     @id @default(uuid())
+  issue_id   String
+  issue      CivicIssue @relation(fields: [issue_id], references: [id], onDelete: Cascade)
+
+  citizen_id String
+  citizen    Citizen    @relation(fields: [citizen_id], references: [id], onDelete: Cascade)
+
+  vote_type  String     // "upvote" | "downvote"
+  created_at DateTime   @default(now())
+
+  @@unique([issue_id, citizen_id])
+  @@map("issue_votes")
+}
