@@ -94,4 +94,44 @@ router.get('/me', authenticateToken, async (req, res) => {
   }
 });
 
+// POST /api/auth/reset-password
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { email, new_password, user_type = 'citizen' } = req.body;
+    if (!email || !new_password) {
+      return res.status(400).json({ error: 'Email and new password are required' });
+    }
+    if (new_password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    }
+
+    const hashedPassword = await bcrypt.hash(new_password, 10);
+
+    if (user_type === 'gov') {
+      const official = await prisma.govOfficial.findUnique({ where: { email } });
+      if (!official) {
+        return res.status(404).json({ error: 'No official account found with that email' });
+      }
+      await prisma.govOfficial.update({
+        where: { email },
+        data: { password: hashedPassword },
+      });
+      return res.json({ message: 'Official password updated successfully!' });
+    }
+
+    const citizen = await prisma.citizen.findUnique({ where: { email } });
+    if (!citizen) {
+      return res.status(404).json({ error: 'No citizen account found with that email' });
+    }
+    await prisma.citizen.update({
+      where: { email },
+      data: { password: hashedPassword },
+    });
+    res.json({ message: 'Password updated successfully! You can now log in.' });
+  } catch (err) {
+    console.error('Reset password error:', err);
+    res.status(500).json({ error: 'Failed to reset password' });
+  }
+});
+
 export default router;
