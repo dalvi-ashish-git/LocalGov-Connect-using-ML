@@ -6,8 +6,9 @@
     "seed": "node prisma/seed.js"
   },
   "scripts": {
-    "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "build": "npx prisma generate && npx prisma db push"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
