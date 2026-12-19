@@ -39,7 +39,26 @@ router.post('/', optionalAuth, issueUpload.array('images', 5), async (req, res) 
       prior_complaints_count: priorComplaintsCount,
     });
 
-    const ml = mlRes.data?.result || {};
+    // Call ml_service (/predict-issue) with graceful fallback
+    let ml = {};
+    try {
+      const mlRes = await axios.post(
+        `${ML_SERVICE_URL}/predict-issue`,
+        {
+          text: `${title}. ${description}`,
+          image_url: imageUrls[0] || null,
+          has_gps_location: latitude && longitude ? 1 : 0,
+          complainant_type: 'Resident',
+          repeat_complainant: priorComplaintsCount > 0 ? 1 : 0,
+          prior_complaints_count: priorComplaintsCount,
+        },
+        { timeout: 15000 }
+      );
+      ml = mlRes.data?.result || {};
+    } catch (mlErr) {
+      console.warn('ML service unavailable, using fallback values:', mlErr.message);
+    }
+
     const finalCategory = category || ml.category || 'Other';
     const assignedDept = getDepartmentForCategory(ml.category || finalCategory);
 
