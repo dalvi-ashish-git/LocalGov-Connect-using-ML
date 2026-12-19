@@ -1,0 +1,261 @@
+.departments-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--webpage-spacing-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-l);
+}
+
+.departments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--webpage-spacing-m);
+}
+
+.dept-eyebrow {
+  display: inline-block;
+  font-size: var(--webpage-label-s-font-size, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--md-sys-color-tertiary);
+  margin-bottom: 4px;
+}
+
+.departments-header h1 {
+  margin: 0 0 4px;
+  font-size: var(--webpage-headline-s-font-size, 1.6rem);
+  color: var(--md-sys-color-on-surface);
+}
+
+.dept-subtitle {
+  margin: 0;
+  font-size: var(--webpage-body-m-font-size, 0.9rem);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.dept-search-bar {
+  display: flex;
+}
+
+.dept-search-input {
+  width: 100%;
+  max-width: 480px;
+}
+
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--webpage-spacing-l);
+}
+
+.dept-card {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-l, 16px);
+  padding: var(--webpage-spacing-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-m);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.dept-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-sys-color-primary);
+}
+
+.dept-card.my-dept-highlight {
+  border: 2px solid var(--md-sys-color-primary);
+  background: linear-gradient(
+    180deg,
+    var(--md-sys-color-primary-container) 0%,
+    var(--md-sys-color-surface-container-low) 36%
+  );
+}
+
+.dept-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--webpage-spacing-m);
+}
+
+.dept-icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dept-title-block {
+  min-width: 0;
+  flex: 1;
+}
+
+.dept-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dept-name-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.my-dept-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.dept-ai-map {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.dept-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Live Case Metrics */
+.dept-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-m, 12px);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.dept-stat-cell strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.dept-stat-cell span {
+  font-size: 0.74rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Assigned Officers */
+.dept-officers-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.officers-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.no-officers-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--md-sys-color-on-surface-variant);
+  font-style: italic;
+}
+
+.officer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--webpage-shape-s, 8px);
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.officer-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.officer-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.officer-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.officer-meta span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dept-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dept-loading-box,
+.dept-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  gap: 10px;
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-l, 16px);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.dept-empty-box md-icon {
+  font-size: 40px;
+  opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+  .departments-grid {
+    grid-template-columns: 1fr;
+  }
+}
