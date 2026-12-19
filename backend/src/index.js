@@ -8,8 +8,13 @@ import officialRoutes from './routes/officialRoutes.js';
 
 dotenv.config();
 const app = express();
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
-app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'], credentials: true }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 app.get('/', (_req, res) => res.json({ message: 'LocalGov Connect Express Backend is running!' }));
