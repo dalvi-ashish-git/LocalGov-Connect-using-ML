@@ -18,6 +18,8 @@
   position: fixed;
   overflow: visible;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--webpage-spacing-s);
   box-sizing: border-box;
   color: var(--md-sys-color-on-surface);
   height: var(--webpage-top-app-bar-height);
@@ -27,12 +29,14 @@
   padding: var(--webpage-spacing-m) var(--webpage-spacing-l);
 }
 
-.top-app-bar a {
+.top-app-bar a.brand-title {
   outline: none;
   position: relative;
-  padding-inline: 12px;
+  padding-inline: 10px;
   text-decoration: none;
   vertical-align: middle;
+  font-weight: 600;
+  white-space: nowrap;
   color: var(--md-sys-color-primary);
   -webkit-tap-highlight-color: transparent;
   font-size: max(var(--webpage-title-l-font-size), 20px);
@@ -41,16 +45,278 @@
 .top-app-bar .end {
   flex-grow: 1;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--webpage-spacing-xxs);
+  gap: var(--webpage-spacing-xs);
+  min-width: 0;
 }
 
 .top-app-bar .start {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+/* Portal Role Pill */
+.portal-pill {
+  margin-left: var(--webpage-spacing-s);
+  padding: 3px 10px;
+  border-radius: var(--webpage-shape-xl);
+  font-size: var(--webpage-label-s-font-size);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.portal-citizen {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.portal-gov {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* Expandable Search Pill */
+.top-search-pill {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  width: 260px;
+  max-width: 36vw;
+  padding: 0 8px 0 12px;
+  border-radius: var(--webpage-shape-xl);
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, width 0.2s ease;
+}
+
+.top-search-pill:focus-within {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+}
+
+.search-pill-icon {
+  font-size: 19px;
+  color: var(--md-sys-color-on-surface-variant);
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.top-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: var(--webpage-body-m-font-size);
+}
+
+.top-search-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.search-clear-btn,
+.search-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.search-clear-btn:hover,
+.search-close-btn:hover {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+.search-clear-btn md-icon,
+.search-close-btn md-icon {
+  font-size: 16px;
+}
+
+/* Circular Avatar Button */
+.user-avatar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: var(--webpage-spacing-xs);
+  flex-shrink: 0;
+}
+
+.user-avatar-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.user-avatar-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.user-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-avatar-initial {
+  font-size: var(--webpage-title-m-font-size);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Dropdown Profile Card */
+.user-dropdown-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 270px;
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-l);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.16s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: var(--webpage-spacing-m);
+  padding: var(--webpage-spacing-l);
+}
+
+.dropdown-avatar-large {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.dropdown-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dropdown-user-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.dropdown-user-name {
+  font-size: var(--webpage-title-s-font-size);
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-user-email {
+  font-size: var(--webpage-body-m-font-size);
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.dropdown-role-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--webpage-shape-s);
+  font-size: var(--webpage-label-s-font-size);
+  font-weight: 600;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.user-dropdown-actions {
+  display: flex;
+  flex-direction: column;
+  padding: var(--webpage-spacing-xs) 0;
+}
+
+.dropdown-action-item {
+  display: flex;
+  align-items: center;
+  gap: var(--webpage-spacing-m);
+  width: 100%;
+  padding: 10px var(--webpage-spacing-l);
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--webpage-body-m-font-size);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-action-item:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.dropdown-action-item md-icon {
+  font-size: 20px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.dropdown-action-item.logout-action {
+  color: var(--md-sys-color-error);
+}
+
+.dropdown-action-item.logout-action md-icon {
+  color: var(--md-sys-color-error);
 }
 
 @media (max-width: 900px) {
@@ -65,5 +331,16 @@
   .top-app-bar {
     width: 100%;
     inset: 0 0 auto 0;
+  }
+
+  .portal-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-search-pill {
+    width: 165px;
+    max-width: 44vw;
   }
 }
