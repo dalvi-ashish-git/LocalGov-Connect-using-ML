@@ -1,0 +1,373 @@
+.gov-detail-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--webpage-spacing-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-m);
+}
+
+.gov-detail-nav {
+  display: flex;
+  align-items: center;
+}
+
+.gov-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--webpage-spacing-l);
+  align-items: start;
+}
+
+.gov-detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-l);
+}
+
+.gov-case-card,
+.gov-action-panel {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-xl, 24px);
+  padding: var(--webpage-spacing-xl, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-l);
+}
+
+.gov-case-header h1 {
+  margin: 8px 0 6px;
+  font-size: var(--webpage-headline-s-font-size, 1.55rem);
+  color: var(--md-sys-color-on-surface);
+}
+
+.gov-case-subline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gov-case-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip,
+.sev-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.status-in-progress {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.status-resolved {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.status-rejected {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.sev-critical {
+  background-color: #b3261e;
+  color: #ffffff;
+}
+
+.sev-high {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.sev-medium {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.sev-low {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.review-badge md-icon {
+  font-size: 15px;
+}
+
+/* AI Diagnostics Box */
+.ai-diagnostics-panel {
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-primary-container) 0%,
+    var(--md-sys-color-surface-container) 100%
+  );
+  border: 1px solid var(--md-sys-color-primary);
+  border-radius: var(--webpage-shape-l, 16px);
+  padding: var(--webpage-spacing-l);
+}
+
+.ai-diag-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--md-sys-color-primary);
+  margin-bottom: var(--webpage-spacing-m);
+}
+
+.ai-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--webpage-spacing-m);
+}
+
+.diag-cell {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-m, 12px);
+  padding: 10px 12px;
+}
+
+.diag-cell label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 3px;
+}
+
+.diag-cell strong {
+  font-size: 0.92rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Description, Evidence & Location */
+.gov-case-section h3,
+.gov-case-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.gov-case-desc-text {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--md-sys-color-on-surface);
+  white-space: pre-line;
+}
+
+.gov-address-line {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gov-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--webpage-spacing-m);
+}
+
+.gov-evidence-grid img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: var(--webpage-shape-m, 12px);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: transform 0.15s ease;
+}
+
+.gov-evidence-grid img:hover {
+  transform: scale(1.02);
+}
+
+/* Official-to-Citizen Thread */
+.gov-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gov-thread-empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gov-thread-item {
+  border-radius: var(--webpage-shape-m, 12px);
+  padding: 12px 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.citizen-msg {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.gov-msg {
+  background-color: var(--md-sys-color-tertiary-container);
+  border-color: var(--md-sys-color-tertiary);
+}
+
+.gov-thread-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+}
+
+.gov-author-badge {
+  margin-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+}
+
+.gov-thread-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.gov-reply-form {
+  display: flex;
+  gap: var(--webpage-spacing-m);
+  align-items: center;
+}
+
+/* Right Sidebar Case Management */
+.gov-detail-sidebar {
+  position: sticky;
+  top: calc(var(--webpage-top-app-bar-height, 72px) + 16px);
+}
+
+.gov-action-panel h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.action-panel-sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.gov-action-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--webpage-spacing-m);
+}
+
+.gov-action-form md-outlined-select,
+.gov-action-form md-outlined-text-field,
+.gov-action-form md-filled-button {
+  width: 100%;
+}
+
+.assign-control-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.action-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--webpage-shape-m, 12px);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.banner-success {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.banner-error {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.last-updated-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.gov-detail-loading,
+.gov-detail-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  gap: 12px;
+  text-align: center;
+}
+
+.dept-lock-note {
+  font-size: 0.78rem;
+  color: var(--md-sys-color-on-surface-variant);
+  padding-left: 4px;
+}
+
+@media (max-width: 960px) {
+  .gov-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gov-detail-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-diag-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gov-reply-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
