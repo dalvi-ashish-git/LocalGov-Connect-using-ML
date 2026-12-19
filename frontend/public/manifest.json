@@ -1,15 +1,18 @@
 {
-  "name": "LocalGov Connect",
-  "short_name": "LocalGov Connect",
+  "short_name": "LocalGov",
+  "name": "LocalGov Connect — AI Civic Issue Portal",
+  "description": "Report local civic hazards and track municipal resolution with Tri-Modal AI triage.",
   "icons": [
     {
-      "src": "/icons/localgov-connect.svg",
+      "src": "/icons/favicon.svg",
+      "type": "image/svg+xml",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "purpose": "any maskable"
     }
   ],
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff"
+  "theme_color": "#0B57D0",
+  "background_color": "#F8F9FA"
 }
