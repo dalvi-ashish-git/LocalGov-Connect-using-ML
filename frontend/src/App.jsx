@@ -1,9 +1,9 @@
 import GovLayout from './layouts/GovLayout';
 import CitizenLayout from './layouts/CitizenLayout';
-import { Login, LandingPage } from './utils/systemPages.js';
+import { Login, LandingPage, Notifications } from './utils/systemPages.js';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Home, Report, Profile, Updates } from './utils/citizenPages.js';
-import { GovDashboard, GovIssues, GovIssueDetails, Departments, Services, Analytics } from './utils/govPages.js';
+import { GovDashboard, GovIssues, GovProfile, GovIssueDetails, Departments, Services, Analytics } from './utils/govPages.js';
 
 function App() {
   return (
@@ -19,6 +19,7 @@ function App() {
           <Route path="home" element={<Home />} />
           <Route path="report/*" element={<Report />} />
           <Route path="updates" element={<Updates />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
         </Route>
 
@@ -29,6 +30,8 @@ function App() {
           <Route path="departments" element={<Departments />} />
           <Route path="services" element={<Services />} />
           <Route path="analytics" element={<Analytics />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="profile" element={<GovProfile />} />
         </Route>
 
         <Route path="/govlayout/*" element={<GovLayout />}>
