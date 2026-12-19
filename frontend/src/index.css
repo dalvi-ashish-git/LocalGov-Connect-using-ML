@@ -107,6 +107,14 @@ md-icon-button:not(:defined) {
   visibility: hidden;
 }
 
+md-filled-button,
+md-filled-tonal-button,
+md-outlined-button,
+md-text-button {
+  display: inline-flex;
+  align-items: center;
+}
+
 h1, h2, h3, h4, h5, h6, p {
   color: var(--md-sys-color-on-background);
 }
