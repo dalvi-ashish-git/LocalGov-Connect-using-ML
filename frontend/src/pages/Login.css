@@ -3,29 +3,84 @@
   justify-content: center;
   align-items: center;
   min-height: 100dvh;
-  height: 100dvh;
   width: 100vw;
-  background-color: var(--md-sys-color-surface-container);
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-surface-container) 0%,
+    var(--md-sys-color-primary-container) 100%
+  );
   padding: 16px;
   box-sizing: border-box;
 }
 
 .login-card {
   background-color: var(--md-sys-color-surface);
-  border-radius: var(--catalog-image-border-radius, 12px);
-  padding: 32px;
-  max-width: 400px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--webpage-shape-xl, 24px);
+  padding: 28px 32px 32px;
+  max-width: 430px;
   width: 100%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   text-align: center;
-  max-height: 90vh;
+  max-height: 92vh;
   overflow-y: auto;
 }
 
-.login-card h1 {
-  margin-bottom: 24px;
+.login-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+
+.back-home-link,
+.switch-portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-home-link:hover,
+.switch-portal-link:hover {
   color: var(--md-sys-color-primary);
-  font-weight: 475;
+  text-decoration: underline;
+}
+
+.back-home-link md-icon {
+  font-size: 18px;
+}
+
+.login-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.login-icon-badge md-icon {
+  font-size: 28px;
+}
+
+.login-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+.login-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .login-card form {
@@ -34,14 +89,20 @@
   gap: 16px;
 }
 
+.login-card md-outlined-text-field,
+.login-card md-filled-button {
+  width: 100%;
+}
+
 .divider {
   display: flex;
   align-items: center;
-  margin: 24px 0;
+  margin: 20px 0;
+  font-size: 0.85rem;
 }
 
 .divider span {
-  padding: 0 16px;
+  padding: 0 14px;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -50,46 +111,65 @@
   content: '';
   flex-grow: 1;
   height: 1px;
-  background-color: var(--md-sys-color-outline);
-}
-
-.md-filled-button {
-  width: 100%;
+  background-color: var(--md-sys-color-outline-variant);
 }
 
 .extra-options {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
   font-size: 0.9rem;
 }
 
 .extra-options .link {
   color: var(--md-sys-color-primary);
   cursor: pointer;
+  font-weight: 500;
+}
+
+.extra-options .link:hover {
   text-decoration: underline;
 }
 
 .extra-options .separator {
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-outline-variant);
 }
 
-.message {
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 16px;
-  color: var(--md-sys-color-error);
+  padding: 10px 14px;
+  border-radius: var(--webpage-shape-m, 12px);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.status-banner md-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.status-error {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.status-success {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.status-info {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
 }
 
 @media (max-width: 600px) {
   .login-card {
-    padding: 24px;
-    max-height: 100vh;
-  }
-}
-
-@media (max-height: 600px) {
-  .login-container {
-    align-items: flex-start;
-    padding-top: 20px;
+    padding: 24px 20px;
   }
 }
