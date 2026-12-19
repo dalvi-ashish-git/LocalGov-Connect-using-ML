@@ -1,19 +1,4 @@
-# See https://docs.github.com/en/get-started/git-basics/ignoring-files for more about ignoring files
-
-# Folders
-__pycache__/
-node_modules/
-backend/venv/
-backend/models/
-backend/temp_uploads/
-front-end/src/assets/woff2/
-
-# Files
-.env
-*.pyc
-front-end/src/assets/*.css
-
-# Local environment files and secrets
+# Environment files: commit example templates, never local secrets
 .env
 .env.*
 *.env
@@ -23,32 +8,42 @@ front-end/src/assets/*.css
 !*.env.example
 !*.env.*.example
 
-# Neon CLI branch metadata
-.neon
-
-# Node.js dependencies and build output
+# Dependencies and build output
 node_modules/
 dist/
 dist-ssr/
+build/
 coverage/
 .vite/
 
-# Python caches and virtual environments
-__pycache__/
-*.py[cod]
+# Python environments, caches, and bytecode
 .venv/
 venv/
+env/
+__pycache__/
+*.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# Local uploads and database backups
+# Generated models, uploads, and temporary files
 backend/uploads/
 ml_service/saved_model/
 *.dump
 *.backup
 
-# Logs and local OS files
+# Neon CLI metadata
+.neon
+
+# Logs and operating-system files
 *.log
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Local editor and agent configuration
+.idea/
+.agents/
+.claude/
+.cursor/
+.devin/
