@@ -1,160 +1,292 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import supabase from '../utils/supabaseClient';
+import { useEffect, useState, useMemo } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import '@material/web/button/filled-button.js';
+import '@material/web/button/filled-tonal-button.js';
+import '@material/web/button/outlined-button.js';
+import '@material/web/textfield/outlined-text-field.js';
+import '@material/web/select/outlined-select.js';
+import '@material/web/select/select-option.js';
+import '@material/web/icon/icon.js';
+import '@material/web/progress/circular-progress.js';
+import { apiFetch, getCurrentUser } from '../api/client.js';
 import './ReportList.css';
 
+const STATUS_FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'pending', label: 'Pending' },
+  { value: 'in-progress', label: 'In Progress' },
+  { value: 'resolved', label: 'Resolved' },
+];
+
 function ReportList() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentUser = getCurrentUser();
+
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+
+  const [scope, setScope] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('newest');
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
 
   useEffect(() => {
+    setSearchTerm(searchParams.get('q') || '');
+  }, [searchParams]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const fetchReports = async () => {
+      setLoading(true);
+      setError('');
+      try {
+        const data = await apiFetch('/api/issues');
+        if (isMounted) {
+          setReports(Array.isArray(data) ? data : []);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Failed to load civic reports.');
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
     fetchReports();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  const fetchReports = async () => {
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-
-      const { data, error } = await supabase
-        .from('civic_issues')
-        .select(`
-          *,
-          citizen:citizens!civic_issues_citizen_id_fkey (
-            full_name,
-            profile_photo_url
-          ),
-          official:gov_officials!civic_issues_gov_official_id_fkey (
-            full_name,
-            designation
-          )
-        `)
-        .eq('citizen_id', user.id)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setReports(data ?? []);
-    } catch (error) {
-      console.error('Error fetching reports:', error.message);
-    } finally {
-      setLoading(false);
+  const handleSearchChange = (val) => {
+    setSearchTerm(val);
+    if (val.trim()) {
+      setSearchParams({ q: val });
+    } else {
+      setSearchParams({});
     }
   };
 
-  const handleReportIssue = () => navigate('/citizen/report/form');
+  const filteredReports = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
 
-  const getStatusStyle = (status) => {
-    switch (status?.toLowerCase()) {
-      case 'pending':
-        return 'status-pending';
-      case 'in-progress':
-        return 'status-in-progress';
-      case 'resolved':
-        return 'status-resolved';
-      case 'rejected':
-        return 'status-rejected';
-      default:
-        return '';
-    }
-  };
+    return reports
+      .filter((item) => {
+        if (scope === 'mine' && currentUser?.id && item.citizen_id !== currentUser.id) {
+          return false;
+        }
+        if (statusFilter !== 'all' && item.status !== statusFilter) {
+          return false;
+        }
+        if (q) {
+          const hay = `${item.title || ''} ${item.description || ''} ${item.category || ''} ${
+            item.assigned_department || ''
+          } ${item.address || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'severity') {
+          return (b.severity_score || 0) - (a.severity_score || 0);
+        }
+        if (sortBy === 'upvotes') {
+          const aUp = (a.votes || []).filter((v) => v.vote_type === 'upvote').length;
+          const bUp = (b.votes || []).filter((v) => v.vote_type === 'upvote').length;
+          return bUp - aUp;
+        }
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+  }, [reports, scope, statusFilter, sortBy, searchTerm, currentUser?.id]);
 
-  const getSeverityIcon = (severity) => {
-    switch (severity?.toLowerCase()) {
-      case 'high':
-        return 'error';
-      case 'medium':
-        return 'warning';
-      case 'low':
-        return 'info';
-      default:
-        return 'circle';
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="report-list-container">
-        <div className="loading-state">
-          <md-circular-progress indeterminate></md-circular-progress>
-        </div>
-      </div>
-    );
-  }
+  const formatStatus = (s) => (s ? s.replace('-', ' ') : 'pending');
 
   return (
     <div className="report-list-container">
-      <md-fab 
-        label="Report Issue" 
-        variant="primary"
-        onClick={handleReportIssue}
-      >
-        <md-icon slot="icon">add</md-icon>
-      </md-fab>
-      
-      {reports.length === 0 ? (
-        <div className="empty-list-state">
-          <div className="empty-state-header">
-            <md-icon className="empty-state-icon">report</md-icon>
-            <h2>No Reports Yet</h2>
+      <div className="report-list-header">
+        <div className="header-left-group">
+          <md-filled-button
+            class="new-report-top-btn"
+            onClick={() => navigate('/citizen/report/new')}
+          >
+            <md-icon slot="icon">add</md-icon>
+            New Report
+          </md-filled-button>
+
+          <div>
+            <h1>Civic Issues Feed</h1>
+            <p className="report-list-subtitle">
+              Browse community reports, track municipal progress, and support local priorities
+            </p>
           </div>
-          <p>You haven't reported any issues so far.</p>
+        </div>
+
+        <div className="scope-toggle-group">
+          <button
+            type="button"
+            className={`scope-btn ${scope === 'all' ? 'active' : ''}`}
+            onClick={() => setScope('all')}
+          >
+            All Reports ({reports.length})
+          </button>
+          <button
+            type="button"
+            className={`scope-btn ${scope === 'mine' ? 'active' : ''}`}
+            onClick={() => setScope('mine')}
+          >
+            My Reports
+          </button>
+        </div>
+      </div>
+
+      {/* Filter & Sort Toolbar */}
+      <div className="filter-toolbar">
+        <md-outlined-text-field
+          class="toolbar-search-input"
+          label="Filter by title, department, or location"
+          value={searchTerm}
+          onInput={(e) => handleSearchChange(e.target.value)}
+        >
+          <md-icon slot="leading-icon">search</md-icon>
+          {searchTerm && (
+            <md-icon-button
+              slot="trailing-icon"
+              type="button"
+              onClick={() => handleSearchChange('')}
+              aria-label="Clear filter"
+            >
+              <md-icon>close</md-icon>
+            </md-icon-button>
+          )}
+        </md-outlined-text-field>
+
+        <md-outlined-select
+          class="toolbar-sort-select"
+          label="Sort by"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+        >
+          <md-select-option value="newest">
+            <div slot="headline">Newest First</div>
+          </md-select-option>
+          <md-select-option value="severity">
+            <div slot="headline">Highest Severity</div>
+          </md-select-option>
+          <md-select-option value="upvotes">
+            <div slot="headline">Most Upvoted</div>
+          </md-select-option>
+        </md-outlined-select>
+      </div>
+
+      {/* Status Chips */}
+      <div className="status-filter-row" role="tablist" aria-label="Filter by status">
+        {STATUS_FILTERS.map((st) => (
+          <button
+            key={st.value}
+            type="button"
+            className={`filter-chip ${statusFilter === st.value ? 'active' : ''}`}
+            onClick={() => setStatusFilter(st.value)}
+          >
+            {st.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Content States */}
+      {loading ? (
+        <div className="report-list-loading">
+          <md-circular-progress indeterminate></md-circular-progress>
+          <p>Loading civic issues...</p>
+        </div>
+      ) : error ? (
+        <div className="report-list-empty">
+          <md-icon>error_outline</md-icon>
+          <p>{error}</p>
+        </div>
+      ) : filteredReports.length === 0 ? (
+        <div className="report-list-empty">
+          <md-icon>search_off</md-icon>
+          <h3>No matching reports found</h3>
+          <p>Try clearing your filters or submit a new civic issue report.</p>
+          <md-filled-button onClick={() => navigate('/citizen/report/new')}>
+            <md-icon slot="icon">add</md-icon>
+            Report an Issue
+          </md-filled-button>
         </div>
       ) : (
-        <md-list>
-          <h3>Your Reported Issues</h3>
-          {reports.map((report) => (
-            <md-list-item 
-              key={report.id}
-              type="button"
-              onClick={() => navigate(`${report.id}`)}
-            >
-              {report.image_urls?.length > 0 ? (
-                <img 
-                  slot="start" 
-                  src={report.image_urls[0]} 
-                  alt=""
-                  style={{
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: 'var(--webpage-shape-s)',
-                    objectFit: 'cover'
-                  }}
-                />
-              ) : (
-                <md-icon slot="start">description</md-icon>
-              )}
-              <div slot="overline">
-                {report.category} • {new Date(report.created_at).toLocaleDateString()}
-              </div>
-              <div slot="headline">
-                <md-icon 
-                  class={`severity-icon severity-${report.severity?.toLowerCase()}`}
-                >
-                  {getSeverityIcon(report.severity)}
-                </md-icon>
-                {report.title}
-              </div>
-              <div slot="supporting-text">
-                {report.description.length > 100 
-                  ? `${report.description.substring(0, 100)}...` 
-                  : report.description}
-              </div>
-              <div slot="trailing-supporting-text">
-                <span className={`status-badge ${getStatusStyle(report.status)}`}>
-                  {report.status}
-                </span>
-                {report.upvotes > 0 && (
-                  <span className="vote-count upvotes">
-                    <md-icon>thumb_up</md-icon>
-                    {report.upvotes}
-                  </span>
+        <div className="report-cards-grid">
+          {filteredReports.map((report) => {
+            const thumbUrl = report.image_urls?.[0] || null;
+            const sevLabel = report.severity || 'Medium';
+
+            return (
+              <article
+                key={report.id}
+                className="report-item-card"
+                onClick={() => navigate(`/citizen/report/${report.id}`)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') navigate(`/citizen/report/${report.id}`);
+                }}
+              >
+                {thumbUrl && (
+                  <div className="report-card-thumb">
+                    <img src={thumbUrl} alt={report.title} loading="lazy" />
+                    <span className={`sev-pill sev-${sevLabel.toLowerCase()}`}>
+                      {sevLabel}
+                    </span>
+                  </div>
                 )}
-              </div>
-              <md-icon slot="end">chevron_right</md-icon>
-            </md-list-item>
-          ))}
-        </md-list>
+
+                <div className="report-card-body">
+                  <div className="report-card-top">
+                    <h3>{report.title}</h3>
+                    <span className={`status-badge status-${report.status}`}>
+                      {formatStatus(report.status)}
+                    </span>
+                  </div>
+
+                  <p className="report-card-desc">
+                    {report.description?.length > 115
+                      ? `${report.description.slice(0, 115)}...`
+                      : report.description}
+                  </p>
+
+                  <div className="report-card-tags">
+                    <span className="tag-pill">
+                      <md-icon>category</md-icon>
+                      {report.category}
+                    </span>
+                    {report.assigned_department && (
+                      <span className="tag-pill dept-tag">
+                        <md-icon>account_balance</md-icon>
+                        {report.assigned_department}
+                      </span>
+                    )}
+                    {!thumbUrl && (
+                      <span className={`sev-pill sev-${sevLabel.toLowerCase()}`}>
+                        {sevLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="report-card-footer">
+                    <span className="meta-text">
+                      {report.address
+                        ? report.address
+                        : new Date(report.created_at).toLocaleDateString()}
+                    </span>
+                    <span className="view-link">View Details →</span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       )}
     </div>
   );
