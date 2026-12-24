@@ -2,7 +2,7 @@ import express from 'express';
 import axios from 'axios';
 import prisma from '../config/prisma.js';
 import { authenticateToken, optionalAuth } from '../middleware/auth.js';
-import { issueUpload } from '../middleware/upload.js';
+import { uploadIssueImages, resolveFileUrl } from '../middleware/upload.js';
 import { getDepartmentForCategory } from '../config/departmentMap.js';
 
 const router = express.Router();
@@ -10,16 +10,16 @@ const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
 const PUBLIC_URL = process.env.BACKEND_PUBLIC_URL || 'http://localhost:5000';
 
 // POST /api/issues (Submit issue with images -> calls ml_service -> saves to Neon)
-router.post('/', optionalAuth, issueUpload.array('images', 5), async (req, res) => {
+router.post('/', optionalAuth, uploadIssueImages.array('images', 5), async (req, res) => {
   try {
     const { title, description, category, latitude, longitude, address } = req.body;
     if (!title || !description) {
       return res.status(400).json({ error: 'Title and description are required' });
     }
 
-    const imageUrls = (req.files || []).map(
-      (file) => `${PUBLIC_URL}/uploads/issues/${file.filename}`
-    );
+    const imageUrls = (req.files || [])
+      .map((file) => resolveFileUrl(req, file))
+      .filter(Boolean);
 
     // Check prior complaints count if citizen is logged in
     let priorComplaintsCount = 0;
